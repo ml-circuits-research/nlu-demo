@@ -122,6 +122,13 @@ function summarizeProgramWires(prog, lastCheck) {
   return wires
 }
 
+const WORKER_SEARCH_CONFIG = Object.freeze({
+  numCandidates: 1,
+  maxRepairRounds: 0,
+  maxDecisions: 64,
+  note: 'Matches evaluate-jsminibrain.mjs K=1, R=0, maxDecisions=64 single-pass config (Astra Review 19 §4).'
+})
+
 async function initializeWorker() {
   const config = await compileJsMiniBrainMenu()
   const [archiveBytes, wasmBytes, chunkerBytes, sopCatalogText] = await Promise.all([
@@ -151,7 +158,10 @@ async function initializeWorker() {
     config,
     enableDeduction: true
   })
-  return session.getAssetReport()
+  return {
+    ...session.getAssetReport(),
+    searchConfig: WORKER_SEARCH_CONFIG
+  }
 }
 
 self.addEventListener('message', async event => {
@@ -165,7 +175,10 @@ self.addEventListener('message', async event => {
       if (msg.signature) activeSignature = msg.signature
       applySignatureToProgram(session.getState().program, activeSignature)
 
-      const res = await session.send(msg.text, {examples: msg.examples ?? []})
+      const res = await session.send(msg.text, {
+        examples: msg.examples ?? [],
+        maxDecisions: WORKER_SEARCH_CONFIG.maxDecisions
+      })
       const liveProg = applySignatureToProgram(
         res.exchange.finalProgram ?? session.getState().program,
         activeSignature

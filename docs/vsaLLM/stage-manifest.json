@@ -1,14 +1,14 @@
 {
   "application": "vsaLLM",
   "urlPath": "/nlu-demo/vsaLLM/",
-  "codeCommit": "e88631471eb12c9cdd532ef9471a1117cc7ba979",
+  "codeCommit": "884da0eeedb3afa5f67429a92c129163657473d7",
   "contractVersion": "vsaLLM-v1",
   "archiveVersion": "vsaLLM-v1",
-  "archiveSha256": "e823c0dc9fbb71144a05e022fe583f945f3c0736e0d970972dfddb16ea4ef1e6",
+  "archiveSha256": "ffc8390900f4adbe831d7a301ce39fac7314a83d79e68d1b6ed312771e70ab31",
   "datasetHash": "5c2d760fecef0e77bc945ac6b169fae1d4fb0f8794c03b506a0d9f82d20bb814",
   "policyUntrained": false,
   "totalFiles": 250,
-  "totalBytes": 87454640,
+  "totalBytes": 87511323,
   "knowledgeShardsBytes": 70026536,
   "knowledgeDomains": [
     "places",
@@ -2469,8 +2469,8 @@
       "sha256": "64a889d9b7f459885f372f95167c5ab0d8b504d2f9142a803f23c6305de84e23"
     },
     "assets/vsallm.zip": {
-      "bytes": 6440437,
-      "sha256": "e823c0dc9fbb71144a05e022fe583f945f3c0736e0d970972dfddb16ea4ef1e6"
+      "bytes": 6466413,
+      "sha256": "ffc8390900f4adbe831d7a301ce39fac7314a83d79e68d1b6ed312771e70ab31"
     },
     "index.html": {
       "bytes": 1387,
@@ -2485,8 +2485,8 @@
       "sha256": "113ad11effc302966ce357ea397b45aef7bff593375f36edfa58f30b82be33b4"
     },
     "src/cognitive/loop.mjs": {
-      "bytes": 37739,
-      "sha256": "8d28ec61a8a996b53a20e79f627d22d52093da3eabb114976b9faa0a11ef1626"
+      "bytes": 39226,
+      "sha256": "1db7e39e23b28c0f7cf95493feac3940c0c570b4c7e2dc2c4c1c6df15bce67e8"
     },
     "src/cognitive/reading.mjs": {
       "bytes": 176619,
@@ -2497,12 +2497,12 @@
       "sha256": "fe32db947c2560d03e2e9c728ccc784ba237828104a6bebb84716066b01e93c5"
     },
     "src/cognitive/story-deduction.mjs": {
-      "bytes": 59757,
-      "sha256": "cbb183ff870ddd8101d3f299187be3816d64000848be8ea2bc5f86a2c11f2c7a"
+      "bytes": 62274,
+      "sha256": "6edabcda1952764d642da63851ecfbdec10d80d6a840eb19e66624684e401646"
     },
     "src/cognitive/working-memory.mjs": {
-      "bytes": 162614,
-      "sha256": "2cdde73fd4b7fc4bf1c17b3922c95fb76e09fbd6d29de2464e0ac21eaecc5965"
+      "bytes": 168514,
+      "sha256": "812ea80350e4645df94eaa2354cd9a28233a29bc11ad05a9ffe2f82c3ff431a2"
     },
     "src/kb/catalog-browser.mjs": {
       "bytes": 22497,
@@ -2517,8 +2517,8 @@
       "sha256": "d98dfcd61bf3adda369685bfe0d407b5980846bb153f78d90b1051f8e5cd8ca8"
     },
     "src/kb/index.mjs": {
-      "bytes": 137886,
-      "sha256": "b34ebed17b4c66b9007ecd49167ba4bc249eba059359b3a79748115fdf6c87af"
+      "bytes": 146334,
+      "sha256": "143e4acbb3c84186f9896d1202faf85585ecdcffcb6a4679d3c6cdd8f12d0ae2"
     },
     "src/kb/lexicon.mjs": {
       "bytes": 46155,
@@ -2533,12 +2533,12 @@
       "sha256": "c66b0b5932192c7f0cc9a29a6b1ae8dc40b1fe1c61e46b1a20721c885dfd840a"
     },
     "src/tools/converse.mjs": {
-      "bytes": 10111,
-      "sha256": "9e549d20a8a86c5d9872ae61fcd3c5d311757f2f22f840d0bdb89d9fd60e6b8a"
+      "bytes": 10608,
+      "sha256": "2c875288008e94e40a8ef5c67a7e06d37fe0bffa21f307c80a6216924a8266d8"
     },
     "src/tools/executor.mjs": {
-      "bytes": 34677,
-      "sha256": "16de4a730ae844df119cd4f9d51b4ede255e06bb6ef84617c66def27d418403a"
+      "bytes": 35626,
+      "sha256": "c2b6d1dc3aeee090adb0c78830f97011ae6c05fc3b4a5eb51e075ec5cf381edb"
     },
     "src/tools/knowledge.mjs": {
       "bytes": 20352,
@@ -2553,16 +2553,16 @@
       "sha256": "7208e1a9ab5395c84fc40ebd1c78e8b5d2770108c712fe97bc918ad4741031d5"
     },
     "src/tools/reasoning.mjs": {
-      "bytes": 182880,
-      "sha256": "320cc6118220a45e3d3bd51fc28a7ca3112800407b1c0399ed77be50728a20b5"
+      "bytes": 187732,
+      "sha256": "cb2b07fca987914467b3c070724014d4094a59a3b82a1975b03a1bc3a72c3299"
     },
     "src/tools/render.mjs": {
       "bytes": 22662,
       "sha256": "6c2cd2393ca0c7e9d8bf68de88fb394493f72cf1e01dcd6e597553c9f8ce343d"
     },
     "src/tools/session-facts.mjs": {
-      "bytes": 112612,
-      "sha256": "bba2b42b9d0c876d5f2f8f1f3c2bbd8569ecfde289f9454866bd89010d2da4b7"
+      "bytes": 118669,
+      "sha256": "8f7f4d2dc9ba3a6802cbe455a40dcfe87b456daf5efb622b866aa0c20036f3ca"
     },
     "src/vendor/nlu/PROVENANCE.json": {
       "bytes": 409,

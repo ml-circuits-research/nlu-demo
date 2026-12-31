@@ -1,0 +1,207 @@
+{
+  "benchmark": "jsminibrain-v2-r19-rollout-cost",
+  "note": "Total rollout cost accounting (selected-only vs all rollout attempts including discarded candidates/repairs) on step-10000.zip. Worker page uses WORKER_SEARCH_CONFIG = { numCandidates: 1, maxRepairRounds: 0, maxDecisions: 64 }.",
+  "workerSearchConfig": {
+    "numCandidates": 1,
+    "maxRepairRounds": 0,
+    "maxDecisions": 64
+  },
+  "archiveSha256": "a1adc02a29c03539651f8e0576bc0c5137ca1643d358e42cc3cf15ec3b45e0b7",
+  "archiveBytes": 7429408,
+  "configs": {
+    "K=1_R=0": {
+      "config": "K=1,R=0",
+      "timestamp": "2026-12-31T07:22:32.656Z",
+      "archiveSha256": "a1adc02a29c03539651f8e0576bc0c5137ca1643d358e42cc3cf15ec3b45e0b7",
+      "archiveBytes": 7429408,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 68,
+        "featureNotImplementedCount": 29,
+        "firstCompleteAttemptPassed": 1,
+        "firstCompleteAttemptPctOfImplemented": 1.47,
+        "firstCompleteAttemptPctOfAllAssigned": 1.03,
+        "finalSubmittedPassed": 1,
+        "finalSubmittedPctOfImplemented": 1.47,
+        "finalSubmittedPctOfAllAssigned": 1.03,
+        "finalAnyCompletePassed": 1,
+        "finalAnyCompletePctOfImplemented": 1.47,
+        "runnableProgramCount": 60,
+        "runnableProgramPctOfImplemented": 88.24,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 1.47,
+        "totalToolSteps": 2441,
+        "totalRejectedSteps": 36,
+        "allAttemptsToolSteps": 2441,
+        "allAttemptsRejectedSteps": 36,
+        "allAttemptsRejectionRatePct": 1.47,
+        "previewNativeDisagreements": 0,
+        "readableJsDisagreements": 0
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 70,
+        "ranChecksFirstCount": 70,
+        "ranChecksFirstPct": 100,
+        "repairedPassVisibleCount": 61,
+        "repairedPassVisiblePct": 87.14,
+        "repairedAndSubmittedPassAllTestsCount": 61,
+        "repairedAndSubmittedPassAllTestsPct": 87.14,
+        "repairedAnyCompletePassAllTestsCount": 61,
+        "repairedAnyCompletePassAllTestsPct": 87.14,
+        "oracleAnyCandidatePassedAllTestsCount": 61,
+        "oracleAnyCandidatePassedAllTestsPct": 87.14,
+        "withHiddenTests": {
+          "episodesTotal": 61,
+          "submittedPassAllCount": 53,
+          "submittedPassAllPct": 86.89,
+          "anyCompletePassAllCount": 53,
+          "anyCompletePassAllPct": 86.89
+        },
+        "visibleOnlyNoHiddenTests": {
+          "episodesTotal": 9,
+          "submittedPassAllCount": 8,
+          "submittedPassAllPct": 88.89
+        },
+        "byMutationKind": {
+          "replace-op": {
+            "total": 62,
+            "repairedPassAll": 55
+          },
+          "replace-arg": {
+            "total": 2,
+            "repairedPassAll": 1
+          },
+          "other": {
+            "total": 6,
+            "repairedPassAll": 5
+          }
+        }
+      },
+      "searchOracleVsSelected": {
+        "numCandidates": 1,
+        "maxRepairRounds": 0,
+        "maxDecisionsPerAttempt": 48,
+        "synthesisOracleAnyPassedAllCount": 1,
+        "synthesisOracleAnyPassedAllPct": 1.47,
+        "synthesisSelectedPassedAllCount": 1,
+        "synthesisSelectedPassedAllPct": 1.47
+      },
+      "decisionsPerTask": {
+        "count": 68,
+        "median": 39.5,
+        "p90": 48,
+        "mean": 36.426
+      },
+      "taskLatencyCpu": {
+        "count": 68,
+        "medianMs": 2603.665,
+        "p90Ms": 5273.968,
+        "meanMs": 2909.17
+      }
+    },
+    "K=4_R=2": {
+      "config": "K=4,R=2",
+      "timestamp": "2026-12-31T07:37:58.782Z",
+      "archiveSha256": "a1adc02a29c03539651f8e0576bc0c5137ca1643d358e42cc3cf15ec3b45e0b7",
+      "archiveBytes": 7429408,
+      "settings": {
+        "withExamples": true,
+        "withCodeKb": true,
+        "maxDecisions": 48,
+        "wasmAccelerated": true
+      },
+      "overall": {
+        "assignedTasksTotal": 97,
+        "implementedTasksTotal": 68,
+        "featureNotImplementedCount": 29,
+        "firstCompleteAttemptPassed": 1,
+        "firstCompleteAttemptPctOfImplemented": 1.47,
+        "firstCompleteAttemptPctOfAllAssigned": 1.03,
+        "finalSubmittedPassed": 1,
+        "finalSubmittedPctOfImplemented": 1.47,
+        "finalSubmittedPctOfAllAssigned": 1.03,
+        "finalAnyCompletePassed": 1,
+        "finalAnyCompletePctOfImplemented": 1.47,
+        "runnableProgramCount": 62,
+        "runnableProgramPctOfImplemented": 91.18,
+        "autonomousFixesDuringConstruction": 0,
+        "regressionsDuringConstruction": 0,
+        "toolRejectionRatePct": 0.94,
+        "totalToolSteps": 1699,
+        "totalRejectedSteps": 16,
+        "allAttemptsToolSteps": 5515,
+        "allAttemptsRejectedSteps": 348,
+        "allAttemptsRejectionRatePct": 6.31,
+        "previewNativeDisagreements": 0,
+        "readableJsDisagreements": 0
+      },
+      "heldOutRepairSuite": {
+        "episodesTotal": 70,
+        "ranChecksFirstCount": 69,
+        "ranChecksFirstPct": 98.57,
+        "repairedPassVisibleCount": 63,
+        "repairedPassVisiblePct": 90,
+        "repairedAndSubmittedPassAllTestsCount": 63,
+        "repairedAndSubmittedPassAllTestsPct": 90,
+        "repairedAnyCompletePassAllTestsCount": 63,
+        "repairedAnyCompletePassAllTestsPct": 90,
+        "oracleAnyCandidatePassedAllTestsCount": 63,
+        "oracleAnyCandidatePassedAllTestsPct": 90,
+        "withHiddenTests": {
+          "episodesTotal": 61,
+          "submittedPassAllCount": 55,
+          "submittedPassAllPct": 90.16,
+          "anyCompletePassAllCount": 55,
+          "anyCompletePassAllPct": 90.16
+        },
+        "visibleOnlyNoHiddenTests": {
+          "episodesTotal": 9,
+          "submittedPassAllCount": 8,
+          "submittedPassAllPct": 88.89
+        },
+        "byMutationKind": {
+          "replace-op": {
+            "total": 62,
+            "repairedPassAll": 56
+          },
+          "replace-arg": {
+            "total": 2,
+            "repairedPassAll": 2
+          },
+          "other": {
+            "total": 6,
+            "repairedPassAll": 5
+          }
+        }
+      },
+      "searchOracleVsSelected": {
+        "numCandidates": 4,
+        "maxRepairRounds": 2,
+        "maxDecisionsPerAttempt": 48,
+        "synthesisOracleAnyPassedAllCount": 1,
+        "synthesisOracleAnyPassedAllPct": 1.47,
+        "synthesisSelectedPassedAllCount": 1,
+        "synthesisSelectedPassedAllPct": 1.47
+      },
+      "decisionsPerTask": {
+        "count": 68,
+        "median": 23,
+        "p90": 48,
+        "mean": 25.765
+      },
+      "taskLatencyCpu": {
+        "count": 68,
+        "medianMs": 5171.765,
+        "p90Ms": 11129.301,
+        "meanMs": 6001.717
+      }
+    }
+  }
+}

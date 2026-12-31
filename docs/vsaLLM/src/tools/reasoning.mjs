@@ -37,6 +37,7 @@ import {
   detectSentenceAct,
   extractReadingClauses,
   extractConjunctiveRulesFromReading,
+  extractCoordinatedEndpoints,
   extractEmbeddedKinshipRelations,
   extractFramingAndRelationalTarget,
   projectPartReading
@@ -1889,23 +1890,29 @@ export async function resolveReasonAssertFromClause({
   }
 
   // 2. Embedded NP kinship triple normalization ("Ashley's daughter, Lillian, asked...")
+  const embKinCoveredSubjects = new Set()
   if (!antecedents) {
     const embKin = extractEmbeddedKinshipRelations(reading)
     if (embKin.length) {
+      const resPropKin = lookupKinshipTerm(resolvedProp)?.word || ''
+      const resObjKin = lookupKinshipTerm(resolvedObject)?.word || ''
+      const objLow = String(resolvedObject ?? '').toLowerCase()
       const hitKin =
         embKin.find(
           k =>
             (sameTerm(k.subject, resolvedSubject, cs) && sameTerm(k.object, resolvedObject, cs)) ||
             (sameTerm(k.subject, resolvedObject, cs) && sameTerm(k.object, resolvedSubject, cs)) ||
             (resolvedSubject.toLowerCase().includes(k.object.toLowerCase()) && sameTerm(k.subject, resolvedObject, cs)) ||
-            ((sameTerm(k.subject, resolvedSubject, cs) || sameTerm(k.object, resolvedSubject, cs)) &&
-              lookupKinshipTerm(resolvedObject)?.word === k.kinTerm)
+            (sameTerm(k.subject, resolvedSubject, cs) &&
+              (resPropKin === k.kinTerm ||
+                resObjKin === k.kinTerm ||
+                (k.object && objLow.includes(k.object.toLowerCase())) ||
+                objLow.includes(k.kinTerm)))
         ) ||
-        (embKin.length === 1 &&
         (lookupKinshipTerm(resolvedProp) ||
-          lookupKinshipTerm(resolvedObject) ||
-          lookupKinshipTerm(resolvedSubject) ||
-          stripPrefix(resolvedRel, 'rel.') === 'has_prop')
+        lookupKinshipTerm(resolvedObject) ||
+        lookupKinshipTerm(resolvedSubject) ||
+        stripPrefix(resolvedRel, 'rel.') === 'has_prop'
           ? embKin[0]
           : null)
 
@@ -1913,6 +1920,28 @@ export async function resolveReasonAssertFromClause({
         handledEmbeddedKinship = true
         fromGender = hitKin.gender || null
         toGender = hitKin.objectGender || null
+        for (const k of embKin) {
+          embKinCoveredSubjects.add(`${String(k.subject ?? '').toLowerCase()}|${k.kinTerm}`)
+          embKinCoveredSubjects.add(String(k.subject ?? '').toLowerCase())
+          if (k !== hitKin) {
+            siblingAssertions.push({
+              rel: 'rel.has_prop',
+              polarity: 'mod.pos',
+              weight: 'wt.all',
+              subject: k.subject,
+              object: k.object,
+              prop: k.kinTerm,
+              ...(k.gender ? {fromGender: k.gender} : {}),
+              ...(k.objectGender ? {toGender: k.objectGender} : {})
+            })
+            resolutions.push({
+              slot: 'sibling_kinship',
+              from: '',
+              to: `${k.subject}|${k.object}|${k.kinTerm}`,
+              evidence: 'strong:embedded-np-kinship-sibling'
+            })
+          }
+        }
         if (!sameTerm(resolvedSubject, hitKin.subject, cs) || !sameTerm(resolvedObject, hitKin.object, cs) || resolvedProp.toLowerCase() !== hitKin.kinTerm) {
           resolutions.push({
             slot: 'kinship',
@@ -2209,13 +2238,30 @@ export async function resolveReasonAssertFromClause({
         }
         resolvedProp = ''
       } else if (!exactDeclClause && allReadingClauses.length > 1 && matchedDeclClause.complements.length > 0 && !/\s+and\s+/i.test(resolvedObject)) {
-        // Opus §3.2: Align object unconditionally to `matchedDeclClause`'s own complement whenever `(subject, object)`
-        // crossed clause boundaries (preventing synthetic merged premises like "Liv is older than Tobiah"!).
-        const toOrFirst = clauseTargetComp(matchedDeclClause)
-        const ownObj = toOrFirst ? cleanConnObj(toOrFirst.expandedText || toOrFirst.text) : ''
-        if (ownObj && !sameTerm(ownObj, cleanConnObj(resolvedObject), cs)) {
-          resolutions.push({slot: 'object', from: resolvedObject, to: ownObj, evidence: 'strong:align-same-clause-complement'})
-          resolvedObject = ownObj
+        // Opus Review 19 §3.2: Normalize copular kinship declarations ("Ingram is the father of Lavinia.")
+        // BEFORE `align-same-clause-complement` so `resolvedObject` stays `"Lavinia"`, never `"father of Lavinia"`!
+        const mC0 = matchedDeclClause.complements[0]
+        const mKinSpec = matchedDeclClause.verbLemma === 'be' && mC0 ? lookupKinshipTerm(mC0.text) : null
+        const mKinTarget = mC0?.possessorTokens?.length
+          ? mC0.possessorTokens.join(' ').trim()
+          : mC0?.ofTokens?.length
+            ? mC0.ofTokens.join(' ').trim()
+            : ''
+        if (mKinSpec && mKinTarget) {
+          resolvedRel = 'rel.has_prop'
+          if (strippedS) resolvedSubject = strippedS
+          resolvedObject = mKinTarget
+          resolvedProp = mKinSpec.word
+          if (mKinSpec.gender) fromGender = mKinSpec.gender
+        } else {
+          // Opus §3.2: Align object unconditionally to `matchedDeclClause`'s own complement whenever `(subject, object)`
+          // crossed clause boundaries (preventing synthetic merged premises like "Liv is older than Tobiah"!).
+          const toOrFirst = clauseTargetComp(matchedDeclClause)
+          const ownObj = toOrFirst ? cleanConnObj(toOrFirst.expandedText || toOrFirst.text) : ''
+          if (ownObj && !sameTerm(ownObj, cleanConnObj(resolvedObject), cs)) {
+            resolutions.push({slot: 'object', from: resolvedObject, to: ownObj, evidence: 'strong:align-same-clause-complement'})
+            resolvedObject = ownObj
+          }
         }
       }
 
@@ -2322,6 +2368,13 @@ export async function resolveReasonAssertFromClause({
         if (condSentSet.has(sib.sentIdx ?? 0)) continue
         if (sib.subjectNP.isFirstPerson || sib.subjectNP.isSecondPerson || sib.subjectNP.isExpletive) continue
         if (sib.subjectNP.conjunctiveModifiers?.length >= 2) continue
+        if (embKinCoveredSubjects.size > 0 && sib.verbLemma === 'be' && sib.complements?.[0]) {
+          const sibKinSpec = lookupKinshipTerm(sib.complements[0].text)
+          const sibSubjKey = cleanQuantSubj(sib.subjectNP.rawText).toLowerCase()
+          if (sibKinSpec && (embKinCoveredSubjects.has(`${sibSubjKey}|${sibKinSpec.word}`) || embKinCoveredSubjects.has(sibSubjKey))) {
+            continue
+          }
+        }
         const sibRawS = sib.subjectNP.rawText || ''
         const sibHead = sib.subjectNP.rawTokens?.at(-1) || ''
         const sibIsPluralGeneric =
@@ -2431,12 +2484,33 @@ export async function resolveReasonAssertFromClause({
           })
         } else if (sib.complements[0]) {
           const c0 = sib.complements[0]
+          const sibKinSpec = sib.verbLemma === 'be' ? lookupKinshipTerm(c0.text) : null
+          const sibKinTarget = c0.possessorTokens?.length
+            ? c0.possessorTokens.join(' ').trim()
+            : c0.ofTokens?.length
+              ? c0.ofTokens.join(' ').trim()
+              : ''
+          const sibPol = sib.negated || sibIsNo ? 'mod.neg' : 'mod.pos'
+          if (sibKinSpec && sibKinTarget) {
+            if (!(sameTerm(sibSubj, resolvedSubject, cs) && sameTerm(sibKinTarget, resolvedObject, cs) && resolvedProp === sibKinSpec.word)) {
+              siblingAssertions.push({
+                rel: 'rel.has_prop',
+                polarity: sibPol,
+                weight: sibIsNo ? 'wt.never' : 'wt.all',
+                subject: sibSubj,
+                object: sibKinTarget,
+                prop: sibKinSpec.word,
+                ...(sibKinSpec.gender ? {fromGender: sibKinSpec.gender} : {})
+              })
+              resolutions.push({slot: 'sibling_kinship', from: '', to: `has_prop(${sibSubj}, ${sibKinTarget}, ${sibKinSpec.word})`, evidence: 'fallback:rest-of-request-sibling-kinship'})
+            }
+            continue
+          }
           const sibObj = cleanQuantSubj(c0.text)
           if (sibIsGroundProperCopula && sameTerm(sibSubj, resolvedSubject, cs) && sameTerm(sibObj, resolvedObject, cs)) {
             continue
           }
           const sibRel = c0.kind === 'modifier' ? 'rel.has_prop' : 'rel.is_a'
-          const sibPol = sib.negated || sibIsNo ? 'mod.neg' : 'mod.pos'
           if (sibObj) {
             siblingAssertions.push({
               rel: sibRel,
@@ -2889,6 +2963,31 @@ export async function resolveReasonQueryFromClause({
         }
         resolvedSubject = fClean
         resolvedObject = tClean
+        hasFromToGraphEndpoints = true
+      }
+    } else {
+      const betweenNoms = proj.nominalMentions.filter(m => m.sentIdx === clSentIdx && m.marker === 'between' && !m.isWh)
+      let bEndpoints = []
+      if (betweenNoms.length >= 2) {
+        bEndpoints = [betweenNoms[0].cleanText, betweenNoms[1].cleanText]
+          .map(e => String(e ?? '').replace(/^(?:the|a|an)\s+/i, '').trim())
+          .filter(Boolean)
+      } else {
+        const betweenC = qCl.complements.find(c => c.marker === 'between') || (betweenNoms[0]?.cleanText ? {text: betweenNoms[0].cleanText} : null)
+        if (betweenC) {
+          const bText = String(betweenC.expandedText || betweenC.text || '').trim()
+          bEndpoints = extractCoordinatedEndpoints(reading, bText)
+            .map(e => String(e ?? '').replace(/^(?:the|a|an)\s+/i, '').trim())
+            .filter(Boolean)
+        }
+      }
+      if (bEndpoints.length === 2) {
+        if (stripPrefixes(resolvedRel) !== 'connected_to') {
+          resolutions.push({slot: 'rel', from: resolvedRel, to: 'rel.connected_to', evidence: 'strong:between-reachability-over-graph'})
+          resolvedRel = 'rel.connected_to'
+        }
+        resolvedSubject = bEndpoints[0]
+        resolvedObject = bEndpoints[1]
         hasFromToGraphEndpoints = true
       }
     }

@@ -464,14 +464,31 @@ export async function executeSelectedTool(
         }
         // Preserve coordinated second endpoints ("A is connected to B and C" -> both (A,B) and (A,C)!)
         const relClean = String(resolvedAssert.rel ?? '').replace(/^rel\./, '')
-        const endpoints =
+        const rawEndpoints =
           !resolvedAssert.antecedents && !resolvedAssert.binaryRel && (relClean === 'connected_to' || /\s+and\s+/i.test(obj))
             ? extractCoordinatedEndpoints(reading, obj)
             : [obj]
-        const targetObjs = endpoints.length ? endpoints : [obj]
+        const endpoints =
+          relClean === 'connected_to'
+            ? rawEndpoints.filter(ep => {
+                const sameEp =
+                  String(ep ?? '').trim().toLowerCase() === String(subj ?? '').trim().toLowerCase()
+                if (!sameEp) return true
+                return Array.isArray(reading) && reading.some(w => /^(?:itself|themselves|myself|yourself|himself|herself)$/i.test(String(w?.text ?? '')))
+              })
+            : rawEndpoints
+        const targetObjs = endpoints.length ? endpoints : relClean === 'connected_to' ? [] : [obj]
 
         const addedPremises = []
         let anyDuplicate = false
+        if (targetObjs.length === 0) {
+          outcome = {
+            status: 'rejected',
+            reason: 'ungrounded-self-loop-edge',
+            origin: 'tool.reason-assert'
+          }
+          break
+        }
         for (const singleObj of targetObjs) {
           const res = applyReasonAssert(
             rs,
@@ -826,9 +843,14 @@ export async function executeSelectedTool(
     case 'tool.reason-render':
       outcome = executeReasonRender(call, {reasonState: rs, workingMemory, resolveWireText, turnIndex})
       break
-    case 'tool.dialog-say':
-      outcome = executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading, turnIndex})
+    case 'tool.dialog-say': {
+      const hasDistress =
+        String(call.args?.act ?? '') === 'act.sympathy' && kb?.hasDistressOrNegativeAffect
+          ? await kb.hasDistressOrNegativeAffect(reading)
+          : true
+      outcome = executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading, turnIndex, hasDistress})
       break
+    }
     default:
       outcome = {status: 'rejected', reason: 'unsupported-tool:' + call.type, origin: 'executor'}
   }

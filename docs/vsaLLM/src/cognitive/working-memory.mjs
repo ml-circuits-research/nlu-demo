@@ -1378,8 +1378,47 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
   }
 
   // 1c. Multi-Turn & Multi-Clause Story Arithmetic Deduction + Mandatory `unused_quantity` Abstention (`Opus §3.4, §3.5`)
+  // Skip ONLY when the question is a genuine taxonomic `how many <category>` query (`kb.isKindOf` matches a stated item
+  // that is NOT the exact same noun phrase as `<category>`, working across ALL WordNet hypernyms!).
   let hasUnusedQuantityDoubt = false
-  if (conclusions.length === 0 && isQuestion) {
+  let looksTaxonomicKindCountQ = false
+  if (isQuestion && qSent?.howDegree === 'many' && typeof kb?.isKindOf === 'function') {
+    const allClsEarly = proj.clauses ?? []
+    const hmCl = allClsEarly.find(c => (c.isQuestion || c.form === 'interrogative') && (c.sentIdx ?? 0) === (qSent.sentIdx ?? 0))
+    const hmComp = (hmCl?.complements ?? []).find(c => !c.marker && c.kind === 'nominal')
+    const toks = String(hmComp?.expandedText || hmComp?.text || '').trim().split(/\s+/).filter(Boolean)
+    const startIdx = toks[0]?.toLowerCase() === 'how' && toks[1]?.toLowerCase() === 'many' ? 2 : toks[0]?.toLowerCase() === 'many' ? 1 : 0
+    const qPhrase = []
+    for (let i = startIdx; i < toks.length; i++) {
+      const lw = toks[i].toLowerCase()
+      if (CLOSED_CLASS_WORDS.has(lw) || ['do', 'does', 'did', 'are', 'is', 'have', 'has', 'had', 'can', 'will'].includes(lw)) break
+      qPhrase.push(toks[i])
+    }
+    const singW = w => (typeof kb?.singularOf === 'function' ? kb.singularOf(w) : w.toLowerCase()) || w.toLowerCase()
+    const targetSing = qPhrase.length
+      ? [...qPhrase.slice(0, -1).map(w => w.toLowerCase()), singW(qPhrase.at(-1).toLowerCase())].join(' ').toLowerCase()
+      : ''
+    const declComps = allClsEarly
+      .filter(c => !c.isQuestion && c.form === 'declarative')
+      .flatMap(c => (c.complements ?? []).filter(cm => !cm.marker))
+    if (
+      targetSing &&
+      targetSing !== 'item' &&
+      targetSing !== 'thing' &&
+      declComps.length > 0 &&
+      !declComps.some(cm => String(cm.expandedText || cm.text || '').toLowerCase().includes(targetSing))
+    ) {
+      for (const cm of declComps) {
+        const dtToks = String(cm.expandedText || cm.text || '').replace(/^(?:the|a|an)\s+/i, '').trim().split(/\s+/).filter(Boolean)
+        const hs = dtToks.length ? singW(dtToks.at(-1).toLowerCase()) : ''
+        if (hs && hs !== targetSing && !CLOSED_CLASS_WORDS.has(hs) && (await kb.isKindOf(hs, targetSing))) {
+          looksTaxonomicKindCountQ = true
+          break
+        }
+      }
+    }
+  }
+  if (conclusions.length === 0 && isQuestion && !looksTaxonomicKindCountQ) {
     const storyCalc = await deduceStoryArithmetic({
       sessionState: retrieved.rawSessionState,
       history,
@@ -2696,7 +2735,13 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
               {op: 'rop.check', rel: 'rel.at_loc', subject: entA, object: entB, prop: 'spatial'},
               {cs: kb?.commonsense, isWhQuestion: true, sessionState: rawSessionState}
             )
-            emitFromSolved(solvedSp, {kind: 'spatial', fallbackRel: 'spatial', sHint: entA, oHint: entB})
+            emitFromSolved(solvedSp, {
+              kind: 'spatial',
+              fallbackRel: 'spatial',
+              sHint: entA,
+              oHint: entB,
+              spatialTrace: {pair: [entA, entB], extractedRelations: solvedSp?.steps ?? [], chain: solvedSp?.chain ?? solvedSp?.steps ?? []}
+            })
           }
         } else if (qCl.form === 'interrogative' && qCl.subjectNP && parsedQSp) {
           const entA = stripLeadingArticles(qCl.subjectNP.rawText)
@@ -2706,35 +2751,58 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
             {op: 'rop.check', rel: 'rel.at_loc', subject: entA, object: entB, prop: parsedQSp.spatial.canonical},
             {cs: kb?.commonsense, isWhQuestion: false, sessionState: rawSessionState}
           )
-          emitFromSolved(solvedSp, {kind: 'spatial', fallbackRel: 'spatial', sHint: entA, oHint: entB})
+          emitFromSolved(solvedSp, {
+            kind: 'spatial',
+            fallbackRel: 'spatial',
+            sHint: entA,
+            oHint: entB,
+            spatialTrace: {pair: [entA, entB], askedRel: parsedQSp.spatial.canonical, extractedRelations: solvedSp?.steps ?? [], chain: solvedSp?.chain ?? solvedSp?.steps ?? []}
+          })
         }
       }
     }
 
-    // 3b-tax. Taxonomic Kind-Count Deduction (`Opus Review 18 §3.3`):
-    // "I own a bassoon, two oboes, a harp and three lutes. How many musical instruments do I own?" -> 7
+    // 3b-tax. Taxonomic Kind-Count Deduction (`Opus Review 18 §3.3 & Review 19 §2.3`, `Astra Review 19 §3`):
+    // Zero raw-text regexes: reads `howDegree === 'many'` from `qSent`, matches owners (Ana vs Dan),
+    // uses `kb.verbSemanticProfile` compatibility (`collect`/`own`/`keep`/`buy` <-> `have`), and checks prior-turn `toldFacts`!
     if (conclusions.length === 0 && proj.isQuestion && typeof kb?.isKindOf === 'function') {
+      const hmSent = (proj.sentences ?? []).find(s => s.isQuestion && s.howDegree === 'many')
       const hmCl = partClausesAll.find(
-        c =>
-          (c.isQuestion || c.form === 'interrogative') &&
-          (c.complements ?? []).some(comp => /^how\s+many\s+/i.test(String(comp.expandedText || comp.text || '').trim()))
+        c => (c.isQuestion || c.form === 'interrogative') && (hmSent ? (c.sentIdx ?? 0) === (hmSent.sentIdx ?? 0) : true)
       )
-      if (hmCl) {
-        const hmComp = hmCl.complements.find(comp =>
-          /^how\s+many\s+/i.test(String(comp.expandedText || comp.text || '').trim())
-        )
-        const rawTargetPlural = String(hmComp.expandedText || hmComp.text || '')
-          .replace(/^how\s+many\s+/i, '')
-          .replace(/\s+(?:do|does|did|are|is|have|has|had|can|will)\b.*$/i, '')
-          .trim()
-        const targetToks = rawTargetPlural.split(/\s+/).filter(Boolean)
+      if (hmSent && hmCl) {
         const singWord = w => (typeof kb?.singularOf === 'function' ? kb.singularOf(w) : w.toLowerCase()) || w.toLowerCase()
+        const normOwner = np => {
+          if (!np) return 'visitor'
+          if (np.isFirstPerson) return 'visitor'
+          if (np.isSecondPerson) return 'assistant'
+          return String(np.rawText ?? '').replace(/^(?:the|a|an)\s+/i, '').trim().toLowerCase() || 'visitor'
+        }
+        const hmComps = (hmCl.complements ?? []).filter(c => !c.marker && c.kind === 'nominal')
+        const rawTargetTokens = []
+        for (const comp of hmComps) {
+          const toks = String(comp.expandedText || comp.text || '').trim().split(/\s+/).filter(Boolean)
+          let startIdx = 0
+          if (toks[0]?.toLowerCase() === 'how' && toks[1]?.toLowerCase() === 'many') startIdx = 2
+          else if (toks[0]?.toLowerCase() === 'many') startIdx = 1
+          for (let i = startIdx; i < toks.length; i++) {
+            const lw = toks[i].toLowerCase()
+            if (CLOSED_CLASS_WORDS.has(lw) || ['do', 'does', 'did', 'are', 'is', 'have', 'has', 'had', 'can', 'will'].includes(lw)) break
+            rawTargetTokens.push(toks[i])
+          }
+          if (rawTargetTokens.length) break
+        }
+        const rawTargetPlural = rawTargetTokens.join(' ').trim()
+        const targetToks = rawTargetTokens.filter(Boolean)
         const targetSing = targetToks.length
           ? [...targetToks.slice(0, -1).map(w => w.toLowerCase()), singWord(targetToks.at(-1).toLowerCase())]
               .join(' ')
               .toLowerCase()
           : ''
         if (targetSing && targetSing !== 'item' && targetSing !== 'thing') {
+          const qOwner = normOwner(hmCl.subjectNP)
+          const hmProf = hmCl.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(hmCl.verbLemma) : null
+          const hmIsPoss = hmCl.verbLemma === 'have' || Boolean(hmProf?.isPossessionOrKeeping) || Boolean(hmProf?.polarityDelta > 0)
           const declClauses = inlineSetupClauses.filter(
             c =>
               !c.isQuestion &&
@@ -2745,38 +2813,70 @@ export async function deriveConclusions(retrieved, kb, partReading, {round = 1, 
           )
           const matchedItems = []
           const seenItemSpan = new Set()
-          for (const dc of declClauses) {
-            if (hmCl.verbLemma && dc.verbLemma && dc.verbLemma !== hmCl.verbLemma) continue
-            for (const comp of dc.complements) {
-              if (comp.marker) continue
-              const cText = String(comp.expandedText || comp.text || '').trim()
-              if (!cText) continue
-              const qParsed = parseQuantityPhrase(cText)
-              let count = 1
-              let nounPhrase = cText
-              if (qParsed && Number.isFinite(qParsed.value) && qParsed.value >= 0) {
-                count = qParsed.value
-                nounPhrase = String(qParsed.countNoun || qParsed.itemNoun || cText).trim()
-              } else {
-                const mIndef = /^(?:a|an)\s+(.+)$/i.exec(cText)
-                if (mIndef) {
-                  count = 1
-                  nounPhrase = mIndef[1].trim()
+          const tryCountItem = async (rawItemText, dedupPrefix) => {
+            const cText = String(rawItemText ?? '').trim()
+            if (!cText) return
+            const qParsed = parseQuantityPhrase(cText)
+            let count = 1
+            let nounPhrase = cText
+            if (qParsed && Number.isFinite(qParsed.value) && qParsed.value >= 0) {
+              count = qParsed.value
+              nounPhrase = String(qParsed.countNoun || qParsed.itemNoun || cText).trim()
+            } else {
+              const firstTok = cText.split(/\s+/)[0]?.toLowerCase() || ''
+              if (firstTok === 'a' || firstTok === 'an') {
+                count = 1
+                nounPhrase = cText.split(/\s+/).slice(1).join(' ').trim()
+              }
+            }
+            const npClean = nounPhrase.replace(/^(?:the|a|an)\s+/i, '').trim()
+            const npToks = npClean.split(/\s+/).filter(Boolean)
+            const headSing = npToks.length ? singWord(npToks.at(-1).toLowerCase()) : ''
+            if (!headSing || headSing === targetSing || CLOSED_CLASS_WORDS.has(headSing)) return
+            const dedupKey = `${dedupPrefix}|${headSing}|${count}`
+            if (seenItemSpan.has(dedupKey)) return
+            const isMatch =
+              (await kb.isKindOf(headSing, targetSing)) ||
+              (targetToks.length > 1 && (await kb.isKindOf(npClean, targetSing)))
+            if (isMatch) {
+              seenItemSpan.add(dedupKey)
+              matchedItems.push({label: npClean, head: headSing, count})
+            }
+          }
+          // 1. Prior-turn active `sessionState.toldFacts` with matching owner
+          for (const tf of readUnifiedToldFacts(rawSessionState)) {
+            if (!tf || tf.active === false || tf.kind === 'entities') continue
+            if (tf.kind === 'story' && tf.sentenceProjection?.clauses) {
+              for (const pc of tf.sentenceProjection.clauses) {
+                if (pc.isQuestion || pc.negated || !pc.complements?.length) continue
+                const dcOwner = normOwner(pc.subjectNP)
+                if (dcOwner !== qOwner) continue
+                const dcProf = pc.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(pc.verbLemma) : null
+                const verbOk =
+                  pc.verbLemma === hmCl.verbLemma ||
+                  (hmIsPoss && (pc.verbLemma === 'have' || Boolean(dcProf?.isPossessionOrKeeping) || (dcProf?.polarityDelta ?? 0) > 0))
+                if (!verbOk) continue
+                for (const comp of pc.complements) {
+                  if (comp.marker) continue
+                  await tryCountItem(comp.expandedText || comp.text, `tf${tf.turnIndex ?? 0}.${pc.sentIdx ?? 0}`)
                 }
               }
-              const npClean = nounPhrase.replace(/^(?:the|a|an)\s+/i, '').trim()
-              const npToks = npClean.split(/\s+/).filter(Boolean)
-              const headSing = npToks.length ? singWord(npToks.at(-1).toLowerCase()) : ''
-              if (!headSing || headSing === targetSing || CLOSED_CLASS_WORDS.has(headSing)) continue
-              const dedupKey = `${dc.sentIdx ?? 0}|${headSing}|${count}`
-              if (seenItemSpan.has(dedupKey)) continue
-              const isMatch =
-                (await kb.isKindOf(headSing, targetSing)) ||
-                (targetToks.length > 1 && (await kb.isKindOf(npClean, targetSing)))
-              if (isMatch) {
-                seenItemSpan.add(dedupKey)
-                matchedItems.push({label: npClean, head: headSing, count})
-              }
+            }
+          }
+          // 2. Current-turn inline declarative clauses with matching owner
+          for (const dc of declClauses) {
+            const dcOwner = normOwner(dc.subjectNP)
+            if (dcOwner !== qOwner) continue
+            const dcProf = dc.verbLemma && kb?.verbSemanticProfile ? await kb.verbSemanticProfile(dc.verbLemma) : null
+            const verbOk =
+              !hmCl.verbLemma ||
+              !dc.verbLemma ||
+              dc.verbLemma === hmCl.verbLemma ||
+              (hmIsPoss && (dc.verbLemma === 'have' || Boolean(dcProf?.isPossessionOrKeeping) || (dcProf?.polarityDelta ?? 0) > 0))
+            if (!verbOk) continue
+            for (const comp of dc.complements) {
+              if (comp.marker) continue
+              await tryCountItem(comp.expandedText || comp.text, `cur.${dc.sentIdx ?? 0}`)
             }
           }
           if (matchedItems.length >= 1) {

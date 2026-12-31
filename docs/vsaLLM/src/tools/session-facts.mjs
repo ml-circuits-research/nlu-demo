@@ -628,6 +628,12 @@ async function resolveSyntacticToldFact({
       clause.complements.find(c => lower(c.text) === vLow || lower(c.expandedText) === vLow) ||
       clause.complements.find(c => vLow && (lower(c.text).includes(vLow) || vLow.includes(lower(c.text)))) ||
       null
+    if (!valueComp && clause.complements.length === 1 && !clause.complements[0].marker && clause.complements[0].kind === 'nominal') {
+      valueComp = clause.complements[0]
+      if (resolvedValue.startsWith('wm.')) {
+        resolvedValue = String(valueComp.expandedText || valueComp.text || '').trim()
+      }
+    }
 
     // Check if `rawValue` was bound to a bare unit word ("euros", "minutes") while the clause has a numeric complement ("5")!
     const rawIsBareUnit =
@@ -647,6 +653,16 @@ async function resolveSyntacticToldFact({
           if (n !== null) {
             const nextV = `${bestComp.text} ${resolvedValue}`
             resolutions.push({slot: 'value', from: resolvedValue, to: nextV, evidence: 'strong:numeric-complement+unit'})
+            resolvedValue = nextV
+          }
+        } else {
+          const nextV = String(
+            bestComp.expandedText && parseQuantityPhrase(bestComp.expandedText)?.compound
+              ? bestComp.expandedText
+              : bestComp.text
+          ).trim()
+          if (nextV && lower(nextV) !== lower(resolvedValue)) {
+            resolutions.push({slot: 'value', from: resolvedValue, to: nextV, evidence: 'strong:clause-primary-complement'})
             resolvedValue = nextV
           }
         }
@@ -702,11 +718,17 @@ async function resolveSyntacticToldFact({
   }
 
   // Strip leading "a "/"an " on occupation/role complements ("a baker" -> "baker") or leading preposition ("on Thursday" -> "Thursday")
+  const siblingLivelihoodMod =
+    valueComp?.trailingModifier ||
+    clause.complements
+      .filter(c => c !== valueComp && c.marker && ['for', 'by', 'as'].includes(c.marker))
+      .map(c => `${c.marker} ${c.text}`.trim())
+      .join(' ')
   const sem = kb?.classifyValueSemantics
     ? await kb.classifyValueSemantics(resolvedValue, {
         marker: valueComp?.marker ?? '',
         verbLemma: clause.verbLemma,
-        trailingModifier: valueComp?.trailingModifier ?? '',
+        trailingModifier: siblingLivelihoodMod,
         subjectHead: subjInfo.attributeField || clause.subjectNP?.rawTokens?.at(-1) || '',
         chunkKind: valueComp?.kind ?? ''
       })
@@ -929,6 +951,34 @@ async function resolveSyntacticToldFact({
     resolvedField = ''
   }
 
+  // Opus Review 19 §2.1: Convert verb-phrased jobs ("I drive trams for a living", "I teach chemistry", "My uncle builds boats")
+  // into verified catalog agentive role nouns ("tram driver", "chemistry teacher", "boat builder") OR store `workVerb` so rendering
+  // produces "You teach chemistry." instead of "You work as a chemistry."
+  let workVerb = ''
+  if (
+    resolvedField === 'work' &&
+    resolvedValue &&
+    clause.verbLemma &&
+    !['be', 'work', 'serve', 'act', 'have', 'do'].includes(clause.verbLemma) &&
+    typeof kb?.deriveAgentiveRole === 'function'
+  ) {
+    const valIsOcc = typeof kb?.isKindOf === 'function' ? await kb.isKindOf(lower(resolvedValue), 'occupation') : false
+    if (!valIsOcc) {
+      const derived = await kb.deriveAgentiveRole(clause.verbLemma, resolvedValue)
+      if (derived?.roleNoun) {
+        resolutions.push({
+          slot: 'value',
+          from: resolvedValue,
+          to: derived.roleNoun,
+          evidence: 'strong:kb-agentive-role-noun'
+        })
+        resolvedValue = derived.roleNoun
+      } else if (derived?.isVerbPhrase && derived.workVerb) {
+        workVerb = derived.workVerb
+      }
+    }
+  }
+
   const semanticCategory =
     sem.category && sem.category !== 'other' && sem.category !== 'unknown'
       ? sem.category
@@ -950,6 +1000,7 @@ async function resolveSyntacticToldFact({
     role: resolvedRole,
     aliases: resolvedAliases,
     value: resolvedValue,
+    ...(workVerb ? {workVerb} : {}),
     explicitUnit,
     quantityFromKb: sem.quantity ?? null,
     deltaInfo,
@@ -1506,11 +1557,18 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
       }
 
       const subjHead = subjInfo.attributeField || cl.subjectNP?.rawTokens?.at(-1) || ''
+      const siblingMod =
+        comp.trailingModifier ||
+        (qualifierPP ? `${qualifierPP.marker} ${qualifierPP.text}`.trim() : '') ||
+        cl.complements
+          .filter(c => c !== comp && c.marker && ['for', 'by', 'as'].includes(c.marker))
+          .map(c => `${c.marker} ${c.text}`.trim())
+          .join(' ')
       const sem = kb?.classifyValueSemantics
         ? await kb.classifyValueSemantics(valText, {
             marker: comp.marker ?? '',
             verbLemma: cl.verbLemma,
-            trailingModifier: comp.trailingModifier ?? '',
+            trailingModifier: siblingMod,
             subjectHead: subjHead,
             chunkKind: comp.kind ?? ''
           })
@@ -1519,12 +1577,48 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
       let field = subjInfo.attributeField || sem.field || ''
       let category = sem.category && sem.category !== 'other' ? sem.category : inheritedCategory || FIELD_TO_CATEGORY[field] || ''
       if (!field && category) field = category === 'place' ? 'location' : category
+      let preDerivedRoleNoun = ''
+      if (
+        !field &&
+        !comp.marker &&
+        comp.kind === 'nominal' &&
+        (subjInfo.isUser || cl.subjectNP?.hasFirstPersonPossessive) &&
+        cl.verbLemma &&
+        !['be', 'work', 'serve', 'act', 'have', 'do'].includes(cl.verbLemma) &&
+        !(cl.verbText && /ed$/i.test(cl.verbText)) &&
+        typeof kb?.deriveAgentiveRole === 'function'
+      ) {
+        const preDer = await kb.deriveAgentiveRole(cl.verbLemma, valText)
+        if (preDer?.roleNoun) {
+          field = 'work'
+          category = 'work'
+          preDerivedRoleNoun = preDer.roleNoun
+        }
+      }
       if (!field) return
 
-      let cleanVal =
-        ['work', 'day', 'time', 'place', 'pet', 'preference', 'hobby', 'name'].includes(category) && sem.normalizedValue
+      let cleanVal = preDerivedRoleNoun
+        ? preDerivedRoleNoun
+        : ['work', 'day', 'time', 'place', 'pet', 'preference', 'hobby', 'name'].includes(category) && sem.normalizedValue
           ? sem.normalizedValue
           : valText
+
+      let workVerb = ''
+      if (
+        !preDerivedRoleNoun &&
+        field === 'work' &&
+        cleanVal &&
+        cl.verbLemma &&
+        !['be', 'work', 'serve', 'act', 'have', 'do'].includes(cl.verbLemma) &&
+        typeof kb?.deriveAgentiveRole === 'function'
+      ) {
+        const valIsOcc = typeof kb?.isKindOf === 'function' ? await kb.isKindOf(lower(cleanVal), 'occupation') : false
+        if (!valIsOcc) {
+          const derived = await kb.deriveAgentiveRole(cl.verbLemma, cleanVal)
+          if (derived?.roleNoun) cleanVal = derived.roleNoun
+          else if (derived?.isVerbPhrase && derived.workVerb) workVerb = derived.workVerb
+        }
+      }
 
       let subjectParty = subjInfo.isAssistant ? 'assistant' : 'user'
       let role = subjInfo.owner || ''
@@ -1619,6 +1713,7 @@ export async function extractPreparedFactCandidates(partReading, sessionState = 
             }
           : {}),
         ...(deltaVerb ? {deltaSign: deltaVerb.sign, deltaRole: deltaVerb.role} : {}),
+        ...(workVerb ? {workVerb} : {}),
         summary: [ownerDisplay, ...aliases, field, cleanVal, unit && unit !== 'clock' ? unit : ''].filter(Boolean).join(' '),
         polarity: 'pos',
         quantifier: 'all',
@@ -1696,21 +1791,47 @@ export async function executeSessionRemember(
 
   let resolved
   if (selectedWmFact && selectedWmFact.value) {
-    const fField = selectedWmFact.field || selectedWmFact.relation || fieldHint
-    const fCat = selectedWmFact.semanticCategory || FIELD_TO_CATEGORY[fField] || ''
+    let fField = selectedWmFact.field || selectedWmFact.relation || fieldHint
+    let fCat = selectedWmFact.semanticCategory || FIELD_TO_CATEGORY[fField] || ''
     const fRole =
       selectedWmFact.role !== undefined
         ? selectedWmFact.role
         : selectedWmFact.owner && !['visitor', 'user', 'assistant'].includes(selectedWmFact.owner)
           ? selectedWmFact.owner
           : ''
+    let selectedVal = selectedWmFact.value
+    let selectedWorkVerb = selectedWmFact.workVerb || ''
+    const selResolutions = [{slot: 'value', from: String(call.args?.value), to: selectedWmFact.value, evidence: 'strong:prepared-wm.fact'}]
+    if (fieldHint === 'work' && fField !== 'work' && Array.isArray(reading) && reading.length && typeof kb?.deriveAgentiveRole === 'function') {
+      const rClauses = extractReadingClauses(reading).filter(c => !c.isQuestion && c.verbLemma)
+      const hitCl =
+        rClauses.find(c => (c.complements ?? []).some(cm => lower(cm.text).includes(lower(selectedWmFact.value)))) ||
+        rClauses[0]
+      if (hitCl?.verbLemma && !['be', 'work', 'serve', 'act', 'have', 'do'].includes(hitCl.verbLemma)) {
+        const valIsOcc = typeof kb?.isKindOf === 'function' ? await kb.isKindOf(lower(selectedWmFact.value), 'occupation') : false
+        if (!valIsOcc) {
+          const derived = await kb.deriveAgentiveRole(hitCl.verbLemma, selectedWmFact.value)
+          if (derived?.roleNoun) {
+            fField = 'work'
+            fCat = 'work'
+            selectedVal = derived.roleNoun
+            selResolutions.push({slot: 'value', from: selectedWmFact.value, to: derived.roleNoun, evidence: 'strong:kb-agentive-role-noun'})
+          } else if (derived?.isVerbPhrase && derived.workVerb) {
+            fField = 'work'
+            fCat = 'work'
+            selectedWorkVerb = derived.workVerb
+          }
+        }
+      }
+    }
     resolved = {
       subject: selectedWmFact.subjectKey || subjectHint || 'user',
       field: fField,
       semanticCategory: fCat,
       role: fRole,
       aliases: [...(selectedWmFact.aliases ?? [])],
-      value: selectedWmFact.value,
+      value: selectedVal,
+      ...(selectedWorkVerb ? {workVerb: selectedWorkVerb} : {}),
       explicitUnit: selectedWmFact.unit && selectedWmFact.unit !== 'clock' ? selectedWmFact.unit : '',
       quantityFromKb:
         selectedWmFact.numValue !== undefined
@@ -1727,7 +1848,7 @@ export async function executeSessionRemember(
           ? {deltaSign: selectedWmFact.deltaSign, deltaRole: selectedWmFact.deltaRole}
           : null,
       matchedExisting: null,
-      resolutions: [{slot: 'value', from: String(call.args?.value), to: selectedWmFact.value, evidence: 'strong:prepared-wm.fact'}]
+      resolutions: selResolutions
     }
   } else {
     const rawValue = resolveWireText(call.args?.value)
@@ -1898,6 +2019,7 @@ export async function executeSessionRemember(
         ? {unit: explicitUnit}
         : {}),
     ...(deltaInfo ? deltaInfo : {}),
+    ...(resolved.workVerb ? {workVerb: resolved.workVerb} : {}),
     turn: turnIndex,
     origin: 'told',
     previousValue: previous ? previous.value : null
@@ -1926,6 +2048,14 @@ export async function executeSessionRemember(
   }
 }
 
+function inflectThirdPersonVerb(raw) {
+  const v = String(raw ?? '').trim().toLowerCase()
+  if (!v) return ''
+  if (/(?:s|sh|ch|x|z|o)$/.test(v)) return `${v}es`
+  if (/[^aeiou]y$/.test(v)) return `${v.slice(0, -1)}ies`
+  return `${v}s`
+}
+
 function formatRememberAcknowledgement(fact, updated) {
   const prefix = updated ? 'Updated: ' : 'Noted: '
   if (fact.field === 'stay' && fact.role) {
@@ -1944,6 +2074,7 @@ function formatRememberAcknowledgement(fact, updated) {
   }
   if (fact.role) {
     if (fact.field === 'work') {
+      if (fact.workVerb) return `${prefix}your ${fact.role} ${inflectThirdPersonVerb(fact.workVerb)} ${fact.value}.`
       return `${prefix}${fact.role} works as ${withIndefiniteArticle(fact.value)}.`
     }
     if (fact.field === 'age') {
@@ -1965,7 +2096,10 @@ function formatRememberAcknowledgement(fact, updated) {
   if (fact.field === 'city' || fact.field === 'place' || fact.field === 'location') {
     return `${prefix}you live in ${fact.value}.`
   }
-  if (fact.field === 'work') return `${prefix}you work as ${withIndefiniteArticle(fact.value)}.`
+  if (fact.field === 'work') {
+    if (fact.workVerb) return `${prefix}you ${fact.workVerb} ${fact.value}.`
+    return `${prefix}you work as ${withIndefiniteArticle(fact.value)}.`
+  }
   if (fact.field === 'hobby') return `${prefix}your hobby is ${fact.value}.`
   if (fact.field === 'likes') return `${prefix}you like ${fact.value}.`
   if (fact.field === 'schedule' || fact.field === 'day' || fact.field === 'time') {
@@ -2731,7 +2865,11 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
     const displayOwner = matchedViaAlias
       ? `${role.replace(/^(?:my|your|our|the)\s+/i, '').replace(/(?:'s|’s)$/u, '')} ${hit.role}`
       : hit.role
-    if (hit.field === 'work') reply = `Your ${displayOwner} works as ${withIndefiniteArticle(hit.value)}.`
+    if (hit.field === 'work') {
+      reply = hit.workVerb
+        ? `Your ${displayOwner} ${inflectThirdPersonVerb(hit.workVerb)} ${hit.value}.`
+        : `Your ${displayOwner} works as ${withIndefiniteArticle(hit.value)}.`
+    }
     else if (hit.field === 'age') {
       reply = /\bold\b/i.test(hit.value) ? `Your ${displayOwner} is ${hit.value}.` : `Your ${displayOwner} is ${hit.value} years old.`
     } else if (hit.field === 'location' || hit.field === 'place' || hit.field === 'city') {
@@ -2745,7 +2883,11 @@ export async function executeSessionRecall(call, {sessionState, resolveWireText,
     }
   } else if (field === 'name') reply = `Your name is ${hit.value}.`
   else if (field === 'city' || field === 'place' || field === 'location') reply = `You live in ${hit.value}.`
-  else if (field === 'work') reply = `You work as ${withIndefiniteArticle(hit.value)}.`
+  else if (field === 'work') {
+    reply = hit.workVerb
+      ? `You ${hit.workVerb} ${hit.value}.`
+      : `You work as ${withIndefiniteArticle(hit.value)}.`
+  }
   else if (field === 'hobby') reply = `Your hobby is ${hit.value}.`
   else if (field === 'likes' || field === 'preference') reply = `You prefer ${hit.value}.`
   else if (field === 'pet') reply = `Your pet is ${withIndefiniteArticle(hit.value)}.`

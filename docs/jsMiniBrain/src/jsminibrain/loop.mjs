@@ -1018,6 +1018,8 @@ export async function runJsMiniBrainBestOfKTurn({
   let bestScore = null
   let bestProg = null
   let candidatesEvaluated = 0
+  let totalAttemptToolSteps = 0
+  let totalAttemptRejectedSteps = 0
   const candidatePrograms = []
   let visibleExamplesCount = Array.isArray(examples) ? examples.length : 0
 
@@ -1046,6 +1048,9 @@ export async function runJsMiniBrainBestOfKTurn({
       sampling
     })
     candidatesEvaluated++
+    const cOuts = candRes.exchange?.outcomes ?? []
+    totalAttemptToolSteps += cOuts.length
+    totalAttemptRejectedSteps += cOuts.filter(o => o.status === 'rejected').length
     const activeExamples =
       candRes.sessionState.examples?.length > 0 ? candRes.sessionState.examples : examples
     visibleExamplesCount = activeExamples.length
@@ -1122,6 +1127,9 @@ export async function runJsMiniBrainBestOfKTurn({
         maxDecisions: repairMaxDecisions,
         sampling: repairSampling
       })
+      const rOuts = repRes.exchange?.outcomes ?? []
+      totalAttemptToolSteps += rOuts.length
+      totalAttemptRejectedSteps += rOuts.filter(o => o.status === 'rejected').length
       const repProg =
         repRes.exchange.finalProgram ??
         repRes.exchange.firstCompleteProgram ??
@@ -1146,11 +1154,16 @@ export async function runJsMiniBrainBestOfKTurn({
   }
 
   const totalElapsedMs = Number((performance.now() - t0).toFixed(2))
+  const selOuts = bestTurnRes?.exchange?.outcomes ?? []
   const searchStats = {
     numCandidates: totalK,
     candidatesEvaluated,
     repairRoundsUsed,
     visibleExamplesCount,
+    selectedToolSteps: selOuts.length,
+    selectedRejectedSteps: selOuts.filter(o => o.status === 'rejected').length,
+    totalAttemptToolSteps,
+    totalAttemptRejectedSteps,
     bestVisibleStatus: bestScore?.passedAll
       ? 'all_passed'
       : bestScore?.check?.status || (bestScore?.complete ? 'untested' : 'incomplete')

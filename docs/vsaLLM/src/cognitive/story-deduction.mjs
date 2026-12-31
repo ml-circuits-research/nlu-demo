@@ -263,18 +263,37 @@ export async function deduceStoryArithmetic({
   // --- Structure A1: Hourly Wage / Dimensional Rate × Duration (+ Overtime Threshold) ---
   const hourlyRate = allStoryNums.find(n => n.isRate && n.unit === 'dollar' && n.perUnit === 'hour')
   if (hourlyRate) {
+    const allRecsWithQ = [...storyRecords, ...(qSent ? [{
+      clauses: qSent.clauses ?? [],
+      nums: qCoreNums,
+      multipliers: qSent.multipliers ?? [],
+      fractions: qSent.fractions ?? [],
+      comparators: qSent.comparators ?? [],
+      contentLemmas: qSent.contentLemmas ?? []
+    }] : [])]
     let threshold = null
-    for (const rec of storyRecords) {
-      const mt = rec.comparators.find(c => c.kind === 'more_than')
+    for (const rec of allRecsWithQ) {
+      const mt = (rec.comparators ?? []).find(c => c.kind === 'more_than')
       if (mt) {
-        const hitN = rec.nums.find(n => n.unit === 'hour' && !n.isRate && n.tokenIndex >= mt.tokenIndex)
+        const hitN = (rec.nums ?? []).find(n => n.unit === 'hour' && (!n.isRate || n.perUnit === 'day') && n !== hourlyRate && n.tokenIndex >= mt.tokenIndex)
         if (hitN) threshold = hitN.value
       }
     }
-    const otRecord = storyRecords.find(r => r.contentLemmas.includes('overtime'))
+    const otRecord = allRecsWithQ.find(r => (r.contentLemmas ?? []).includes('overtime'))
     if (threshold !== null && otRecord) {
-      const otFrac = otRecord.nums.find(n => n.isFraction)?.value ?? otRecord.fractions[0] ?? null
-      const otMult = otFrac !== null ? 1 + otFrac : otRecord.multipliers[0]?.factor ?? null
+      const otFrac =
+        otRecord.nums.find(n => n.isFraction)?.value ??
+        otRecord.fractions[0] ??
+        allRecsWithQ.flatMap(r => r.fractions ?? [])[0] ??
+        null
+      const otTimeCountNum = otRecord.nums.find(n => !n.isRate && !n.unit && n.countNoun === 'time' && n.value > 1)?.value ?? null
+      const otMult =
+        otFrac !== null
+          ? 1 + otFrac
+          : otRecord.multipliers[0]?.factor ??
+            allRecsWithQ.flatMap(r => r.multipliers ?? [])[0]?.factor ??
+            otTimeCountNum ??
+            null
       if (otMult === null) {
         return {
           kind: 'missing-rate',
@@ -292,7 +311,8 @@ export async function deduceStoryArithmetic({
           premises: []
         }
       }
-      const workHours = [...allStoryNums].reverse().find(n => n.unit === 'hour' && !n.isRate && n.value !== threshold)
+      // Astra Review 19 §3: Search BOTH story premises AND the question turn for worked hours (`10 hours a day` has `perUnit === 'day'`) & days!
+      const workHours = [...allStoryNums, ...qCoreNums].reverse().find(n => n.unit === 'hour' && (!n.isRate || n.perUnit === 'day') && n !== hourlyRate && n.value !== threshold)
       const workDays = [...allStoryNums, ...qCoreNums].reverse().find(n => n.unit === 'day' && !n.isRate)
       if (workHours) {
         const h = workHours.value
@@ -622,24 +642,53 @@ export async function deduceStoryArithmetic({
       let netDelta = 0
       let matchedAnyDelta = false
       for (const dr of deltaRecs) {
-        const nonSetClauses = (dr.clauses ?? []).filter(
+        const allClauses = (dr.clauses ?? []).filter(
           c => !(c.verbLemma === 'have' && dr.hasSomeIndefinite && c === dr.clauses[0])
         )
-        let deltaSign = 1
-        for (const cl of nonSetClauses.length ? nonSetClauses : dr.clauses) {
-          const vp =
-            (cl.verbText || cl.verbLemma) && kb?.verbSemanticProfile
-              ? await kb.verbSemanticProfile(cl.verbText || cl.verbLemma)
-              : null
-          if (vp && vp.polarityDelta !== 0) {
-            deltaSign = vp.polarityDelta
-            break
+        // Astra Review 19 §3: Bind EACH quantity `dn` to its own enclosing syntactic clause
+        // (inheriting the prior clause's subject only when absent in a coordinated VP like `"Ana received 3 and gave 2"`!).
+        const usedCompKeys = new Set()
+        const findClauseForNum = (dn, numIdx, cls, dnItem) => {
+          if (!cls.length) return null
+          const valStr = String(dn.value).toLowerCase()
+          for (let ci = 0; ci < cls.length; ci++) {
+            const c = cls[ci]
+            const comps = c.complements ?? []
+            for (let ki = 0; ki < comps.length; ki++) {
+              const ck = `${ci}|${ki}`
+              if (usedCompKeys.has(ck)) continue
+              const t = String(comps[ki].expandedText || comps[ki].text || '').toLowerCase()
+              if (t && t.includes(valStr) && (!dnItem || t.includes(dnItem))) {
+                usedCompKeys.add(ck)
+                return c
+              }
+            }
           }
+          return cls[Math.min(numIdx, cls.length - 1)]
         }
-        for (const dn of dr.nums) {
+        let carriedOwner = recordOwnerOf(dr) || targetOwnerE
+        const clauseOwnerByObj = new Map()
+        for (const cl of allClauses) {
+          const own = normalizeOwnerKey(cl.subjectNP?.rawText)
+          if (own) carriedOwner = own
+          clauseOwnerByObj.set(cl, carriedOwner)
+        }
+        for (let ni = 0; ni < dr.nums.length; ni++) {
+          const dn = dr.nums[ni]
           const dnItem = singularNoun(dn.itemNoun || dn.countNoun || '')
           if (targetUnitE && dn.unit && dn.unit !== targetUnitE) continue
           if (targetItemE && dnItem && dnItem !== targetItemE) continue
+          const owningCl = findClauseForNum(dn, ni, allClauses, dnItem)
+          const clOwner = owningCl ? clauseOwnerByObj.get(owningCl) || '' : ''
+          if (targetOwnerE && distinctOwnersE.size > 1 && clOwner && clOwner !== targetOwnerE) continue
+          let deltaSign = 1
+          if (owningCl) {
+            const vp =
+              (owningCl.verbText || owningCl.verbLemma) && kb?.verbSemanticProfile
+                ? await kb.verbSemanticProfile(owningCl.verbText || owningCl.verbLemma)
+                : null
+            if (vp && vp.polarityDelta !== 0) deltaSign = vp.polarityDelta
+          }
           netDelta += deltaSign * dn.value
           matchedAnyDelta = true
         }

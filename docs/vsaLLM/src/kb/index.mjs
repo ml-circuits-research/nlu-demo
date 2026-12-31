@@ -61,6 +61,7 @@ import {
   emptyCommonsense
 } from './commonsense.mjs'
 import {KB_BUCKET_COUNT, fnv1a32, bucketForKey, createBrowserCatalog} from './catalog-browser.mjs'
+import {projectPartReading} from '../cognitive/reading.mjs'
 import {lemmatiseWord} from '../vendor/nlu/morph.mjs'
 import {irregular as IRREGULAR_EN_FORMS} from '../vendor/nlu/english-forms.mjs'
 import {looksPlural, baseForms} from '../vendor/nlu/words.mjs'
@@ -164,6 +165,22 @@ const CYCLE_NAMES = Object.freeze(['week', 'year', 'day', 'seasons', 'clock'])
 // Every sense number verified against WordNet 3.1 glosses in `sop-llm-dataset/worlds/common/k.words/shards/*.sop`.
 export const CANONICAL_KIND_ROOT_IDS = Object.freeze({
   occupation: ['k.words.occupation.noun.1', 'k.words.worker.noun.1', 'k.words.professional.noun.1', 'k.words.creator.noun.2', 'k.words.entertainer.noun.1'],
+  livelihood: ['k.words.livelihood.noun.1', 'k.words.occupation.noun.1', 'k.words.work.noun.1'],
+  distress: [
+    'k.words.illness.noun.1',
+    'k.words.injury.noun.1',
+    'k.words.pain.noun.1',
+    'k.words.sorrow.noun.1',
+    'k.words.grief.noun.1',
+    'k.words.misfortune.noun.1',
+    'k.words.death.noun.1',
+    'k.words.loss.noun.1',
+    'k.words.failure.noun.2',
+    'k.words.trouble.noun.1',
+    'k.words.accident.noun.1',
+    'k.words.disease.noun.1',
+    'k.words.damage.noun.1'
+  ],
   animal: ['k.words.animal.noun.1', 'k.words.vertebrate.noun.1', 'k.words.invertebrate.noun.1'],
   domestic_animal: ['k.words.domestic_animal.noun.1', 'k.words.pet.noun.1'],
   vehicle: ['k.words.conveyance.noun.1', 'k.words.vehicle.noun.1', 'k.words.craft.noun.2', 'k.words.motor_vehicle.noun.1', 'k.words.wheeled_vehicle.noun.1'],
@@ -621,7 +638,8 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
   async function resolveCanonicalKindTargets(rootConcept) {
     if (resolvedRootTermsCache.has(rootConcept)) return resolvedRootTermsCache.get(rootConcept)
     const failBefore = transientFailures
-    const ids = CANONICAL_KIND_ROOT_IDS[rootConcept] ?? []
+    const canonKey = String(rootConcept ?? '').trim().toLowerCase().replace(/\s+/g, '_')
+    const ids = CANONICAL_KIND_ROOT_IDS[rootConcept] ?? CANONICAL_KIND_ROOT_IDS[canonKey] ?? []
     const verifiedIds = new Set()
     const csTargetTerms = new Set()
     let anyLanguageHit = false
@@ -641,6 +659,17 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         if (Number(matchedRec.fields?.n ?? 1) === 1 && matchedRec.fields?.word) {
           csTargetTerms.add(normalizeTerm(matchedRec.fields.word))
         }
+      }
+    }
+    if (!ids.length) {
+      const normRoot = normalizeTerm(rootConcept)
+      if (normRoot) {
+        const rootSenses = await lookupWordNetSenses(normRoot, {pos: 'noun'})
+        if (rootSenses.length > 0) {
+          anyLanguageHit = true
+          for (const rs of rootSenses.slice(0, 2)) verifiedIds.add(rs.id)
+        }
+        csTargetTerms.add(normRoot)
       }
     }
     if (!anyLanguageHit && ids.length) {
@@ -825,13 +854,14 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
         if (senses.some(s => Number(s.fields?.n ?? 1) <= 2 && s.fields?.supersense === 'noun.animal')) return false
         if (senses.length > 0 && primarySS && primarySS !== 'noun.person' && primarySS !== 'noun.group' && primarySS !== 'noun.Tops') return false
       }
-      const NON_OCCUPATION_SUPERSENSES = new Set([
-        'noun.artifact', 'noun.food', 'noun.plant', 'noun.location', 'noun.time',
-        'noun.substance', 'noun.Tops', 'noun.quantity', 'noun.attribute', 'noun.feeling', 'noun.state', 'noun.event'
-      ])
-      if (rootConcept === 'occupation' && senses.length > 0 && primarySS && NON_OCCUPATION_SUPERSENSES.has(primarySS)) {
-        return false
-      }
+  const NON_OCCUPATION_SUPERSENSES = new Set([
+    'noun.artifact', 'noun.food', 'noun.plant', 'noun.location', 'noun.time',
+    'noun.substance', 'noun.Tops', 'noun.quantity', 'noun.attribute', 'noun.feeling',
+    'noun.state', 'noun.event', 'noun.cognition', 'noun.relation'
+  ])
+  if (rootConcept === 'occupation' && senses.length > 0 && primarySS && NON_OCCUPATION_SUPERSENSES.has(primarySS)) {
+    return false
+  }
       if (rootConcept === 'vehicle' && (senses.length === 0 || (primarySS && primarySS !== 'noun.artifact'))) {
         if (!isSubkindInCs(clean, targets, 2)) {
           return false
@@ -2381,12 +2411,14 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
       return rememberSem({category: 'other', field: null, unit: '', compatibleFields: [], normalizedValue: stripped})
     }
 
-    // 7. Occupation / work ("baker", "an architect", "civil engineer", "works as a <NP>")
+    // 7. Occupation / work ("baker", "an architect", "civil engineer", "works as a <NP>", "... for a living")
     // Chunk-role homograph guard: interjection/adjective `modifier` chunks (like `"Okay great."`) are NEVER occupations!
     const isNonNominalModifier = Boolean(chunkKind && chunkKind !== 'nominal')
     const headWord = parts.at(-1) || low
+    const hasLivelihoodCtx = await hasLivelihoodModifier(trailingModifier)
     if (
       attrFieldFromSubj === 'work' ||
+      hasLivelihoodCtx ||
       (!isNonNominalModifier &&
         ((mLow === 'as' && Boolean(rawVLow) && !isCopulaBe) ||
           (await isKindOf(low, 'occupation')) ||
@@ -3304,6 +3336,159 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     return false
   }
 
+  async function hasLivelihoodModifier(rawModifier) {
+    const clean = String(rawModifier ?? '').trim().toLowerCase()
+    if (!clean) return false
+    const toks = clean
+      .replace(/[^a-z\s-]/g, ' ')
+      .split(/\s+/)
+      .filter(Boolean)
+    if (!toks.length) return false
+    const prep = toks[0]
+    if (!['for', 'by', 'as'].includes(prep)) return false
+    const tail = toks.slice(1).filter(w => !grammar.ARTICLES.has(w) && !grammar.ALL_POSSESSIVES.has(w))
+    const head = tail.at(-1) || ''
+    if (!head || grammar.CLOSED_CLASS_WORDS.has(head)) return false
+    const rawRes = await find(head, 'knowledge.language')
+    if ((rawRes?.records ?? []).some(r => CANONICAL_KIND_ROOT_IDS.livelihood.includes(r.id))) return true
+    if (await isKindOf(head, 'livelihood')) return true
+    if (await isKindOf(head, 'occupation')) return true
+    const senses = await lookupWordNetSenses(head, {pos: 'noun'})
+    for (const s of senses.slice(0, 4)) {
+      if (s.id === 'k.words.livelihood.noun.1' || s.id === 'k.words.occupation.noun.1' || s.id === 'k.words.work.noun.1') {
+        return true
+      }
+      const syns = (Array.isArray(s.fields?.synonym) ? s.fields.synonym : s.fields?.synonym ? [s.fields.synonym] : []).map(normalizeTerm)
+      if (syns.includes('livelihood') || syns.includes('occupation') || syns.includes('profession')) return true
+    }
+    return false
+  }
+
+  async function deriveAgentiveRole(rawVerb, objectPhrase = '') {
+    const verb = normalizeTerm(rawVerb)
+    const objClean = String(objectPhrase ?? '').replace(/^(?:the|a|an)\s+/i, '').trim()
+    if (!verb || ['be', 'work', 'serve', 'act', 'have', 'do'].includes(verb)) {
+      return {roleNoun: '', workVerb: verb, workObject: objClean, isVerbPhrase: true}
+    }
+    const forms = [...new Set([verb, ...baseForms(verb), ...lemmatiseWord(verb)].map(normalizeTerm).filter(Boolean))]
+    const base = forms.find(f => !/(?:ing|ed|s)$/.test(f)) || verb
+    const cands = []
+    const pushCand = w => {
+      if (w && w.length >= 3 && !cands.includes(w)) cands.push(w)
+    }
+    if (base.endsWith('e')) {
+      pushCand(`${base}r`)
+      pushCand(`${base.slice(0, -1)}or`)
+    } else if (base.endsWith('y') && base.length >= 3 && !/[aeiou]y$/.test(base)) {
+      pushCand(`${base.slice(0, -1)}ier`)
+    } else {
+      pushCand(`${base}er`)
+      pushCand(`${base}or`)
+      if (/[aeiou][bdglmnprt]$/.test(base)) {
+        pushCand(`${base}${base.at(-1)}er`)
+      }
+    }
+    const stemPrefix = base.length >= 4 ? base.slice(0, -1) : base
+    for (const cand of cands) {
+      const senses = await lookupWordNetSenses(cand, {pos: 'noun'})
+      const personSenses = senses.filter(s => s.fields?.supersense === 'noun.person')
+      if (!personSenses.length) continue
+      const glossHit = personSenses.some(s => {
+        const g = String(s.fields?.gloss ?? '').toLowerCase()
+        return g.includes(base) || (stemPrefix.length >= 4 && g.includes(stemPrefix))
+      })
+      const isOcc = await isKindOf(cand, 'occupation')
+      if (glossHit && isOcc) {
+        if (!objClean) {
+          return {roleNoun: cand, workVerb: base, workObject: '', isVerbPhrase: false}
+        }
+        const objToks = objClean.split(/\s+/).filter(Boolean)
+        const lastTok = objToks.at(-1) || ''
+        const lastLow = lastTok.toLowerCase()
+        let modLast = lastTok
+        if (lastLow && looksPlural(lastLow) && !(await isMassFn(lastLow))) {
+          const sing = canonicalTerm(lastLow, cs.terms, lemmatiseWord)
+          if (sing && sing !== lastLow) modLast = sing
+        }
+        const modObj = [...objToks.slice(0, -1), modLast].join(' ').trim()
+        return {roleNoun: `${modObj} ${cand}`.trim(), workVerb: base, workObject: objClean, isVerbPhrase: false}
+      }
+    }
+    return {roleNoun: '', workVerb: base, workObject: objClean, isVerbPhrase: true}
+  }
+
+  async function hasDistressOrNegativeAffect(reading) {
+    if (!Array.isArray(reading) || !reading.length) return false
+    // Query formal SOPLang catalog root senses (`CANONICAL_KIND_ROOT_IDS.distress`) & VerbNet 3.4 predicates
+    // (ZERO hardcoded open-class word lists or regex alternations — `AGENTS.md`!).
+    const distressConceptTerms = new Set()
+    for (const rootId of CANONICAL_KIND_ROOT_IDS.distress) {
+      const m = /^k\.words\.([^.]+)\./.exec(rootId)
+      if (m?.[1]) distressConceptTerms.add(m[1].replace(/_/g, ' '))
+    }
+    const hasDistressTermInText = text => {
+      const words = String(text ?? '')
+        .toLowerCase()
+        .replace(/[^a-z\s-]/g, ' ')
+        .split(/\s+/)
+        .filter(w => w.length >= 3 && !grammar.CLOSED_CLASS_WORDS.has(w))
+      for (const w of words) {
+        if (distressConceptTerms.has(w)) return true
+        for (const f of [...baseForms(w), ...lemmatiseWord(w)]) {
+          if (distressConceptTerms.has(normalizeTerm(f))) return true
+        }
+      }
+      return false
+    }
+    const projDist = projectPartReading(reading)
+    const distWords = []
+    for (const cl of projDist.clauses ?? []) {
+      if (cl.verbLemma && cl.verbLemma !== 'be' && cl.verbLemma !== 'have') distWords.push({w: cl.verbLemma, kind: 'verb'})
+      if (cl.subjectNP?.rawTokens?.length) {
+        for (const tk of cl.subjectNP.rawTokens) distWords.push({w: tk, kind: 'nominal'})
+      }
+      for (const cm of cl.complements ?? []) {
+        for (const tk of String(cm.text ?? '').split(/\s+/).filter(Boolean)) {
+          distWords.push({w: tk, kind: cm.kind === 'modifier' ? 'modifier' : 'nominal'})
+        }
+      }
+    }
+    for (const cw of projDist.contentWords ?? []) {
+      if (cw?.low) distWords.push({w: cw.low, kind: 'any'})
+    }
+    for (const clm of projDist.contentLemmas ?? []) {
+      if (clm) distWords.push({w: clm, kind: 'any'})
+    }
+    const seenTok = new Set()
+    for (const {w, kind} of distWords) {
+      const tk = String(w ?? '').toLowerCase().replace(/[^a-z-]/g, '')
+      if (!tk || tk.length <= 2 || grammar.CLOSED_CLASS_WORDS.has(tk) || seenTok.has(`${kind}:${tk}`)) continue
+      seenTok.add(`${kind}:${tk}`)
+      const forms = [...new Set([tk, ...baseForms(tk), ...lemmatiseWord(tk)].map(normalizeTerm).filter(Boolean))]
+      if (kind === 'verb' || kind === 'any') {
+        const vp = await verbSemanticProfile(tk)
+        const hasNegVn = (vp?.vnFrames ?? []).some(
+          f => (f.predicates ?? []).some(p => hasDistressTermInText(String(p).replace(/_/g, ' '))) ||
+            hasDistressTermInText(String(f.classId || '').split('-')[0].replace(/_/g, ' '))
+        )
+        if (hasNegVn) return true
+        for (const f of forms.slice(0, 2)) {
+          const vSenses = await lookupWordNetSenses(f, {pos: 'verb'})
+          if (vSenses.slice(0, 2).some(vs => hasDistressTermInText(vs.fields?.gloss))) return true
+        }
+      }
+      if (kind !== 'verb') {
+        for (const f of forms.slice(0, 2)) {
+          if (await isKindOf(f, 'distress')) return true
+          const senses = await lookupWordNetSenses(f, kind === 'modifier' ? {pos: 'adjective'} : {pos: 'noun'})
+          const top = senses[0]
+          if (top && hasDistressTermInText(top.fields?.gloss)) return true
+        }
+      }
+    }
+    return false
+  }
+
   return {
     commonsense: cs,
     catalog: cat,
@@ -3320,6 +3505,9 @@ export function createKnowledgeBase({commonsense = null, catalog = null} = {}) {
     isKindOf,
     isDemonymOrOrigin,
     verbSemanticProfile,
+    hasLivelihoodModifier,
+    deriveAgentiveRole,
+    hasDistressOrNegativeAffect,
     relationConceptOf,
     resolveGraphObjective,
     arithmeticQueryConceptsOf,

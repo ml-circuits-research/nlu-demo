@@ -91,7 +91,7 @@ export function appendStepResultWires(encoded, stepWires) {
 
 // Step 6a: Apply a part's executed tool outcomes to the single unified `sessionState.toldFacts` store
 // so subsequent steps and parts of the same visitor message see updated facts and retracted entries stay retracted permanently!
-export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcomes, reasonState, turnIndex}) {
+export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcomes, reasonState, turnIndex, declaredEntities = null, completeDeclaredNetwork = false}) {
   let toldFacts = readUnifiedToldFacts(prevState).map(tf => ({...tf}))
   let nextFactSeq = Math.max(
     Number(prevState?.nextFactSeq ?? 1),
@@ -534,6 +534,41 @@ export function applyPartUpdatesToSessionState(prevState, {partCalls, partOutcom
   }
 
   const pendingOffer = pendingOffers.at(-1) ?? null
+  if (Array.isArray(declaredEntities) && declaredEntities.length >= 2) {
+    const alreadyDeclared = toldFacts.some(
+      tf =>
+        tf.active !== false &&
+        tf.kind === 'entities' &&
+        tf.turnIndex === turnIndex &&
+        JSON.stringify(tf.declaredEntities) === JSON.stringify(declaredEntities)
+    )
+    if (!alreadyDeclared) {
+      const seq = nextFactSeq++
+      toldFacts.push({
+        id: `tf.${seq}`,
+        kind: 'entities',
+        owner: 'world',
+        author: 'visitor',
+        isVisitorSelf: false,
+        subject: 'entities',
+        rel: 'declared_entities',
+        args: [...declaredEntities],
+        direction: '',
+        object: declaredEntities.join(', '),
+        unit: '',
+        polarity: 1,
+        turn: turnIndex,
+        turnIndex,
+        factSeq: seq,
+        active: true,
+        supersededBy: null,
+        originTool: 'reading.declaration',
+        declaredEntities: [...declaredEntities],
+        isCompleteDeclaration: Boolean(completeDeclaredNetwork)
+      })
+    }
+  }
+
   return {
     nextState: {
       ...prevState,
@@ -753,7 +788,9 @@ export async function runCognitiveTurn({
         partCalls: [decision.call],
         partOutcomes: [execRes.outcome],
         reasonState,
-        turnIndex
+        turnIndex,
+        declaredEntities: wm.declaredNodes?.length >= 2 ? wm.declaredNodes : null,
+        completeDeclaredNetwork: Boolean(wm.completeDeclaredNetwork)
       })
       currentState = stepUpdate.nextState
       reasonState = currentState.reasonState
@@ -794,6 +831,8 @@ export async function runCognitiveTurn({
     allCalls.push(...partCalls)
     allOutcomes.push(...partOutcomes)
 
+    // Note: Keep `STOP` pure (`stage1_5a-review15-bugs.test.mjs`): do NOT mutate `sessionState` on `STOP` or `dialog-say`!
+    // Framing `declaredEntities` are committed strictly when a tool mutates state (`applyPartUpdatesToSessionState`).
     const partCov = computeExplanatoryCoverage({
       reading: partReading,
       calls: partCalls,

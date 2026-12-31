@@ -45,7 +45,7 @@ function formatAboutPhrase(raw) {
   return words.map(w => PRONOUN_SWAP[w.toLowerCase()] ?? w).join(' ')
 }
 
-export function executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading = null, turnIndex = 0}) {
+export function executeDialogSay(call, {sessionState, workingMemory, resolveWireText, reading = null, turnIndex = 0, hasDistress = true}) {
   let act = strip(call.args?.act ?? 'act.plain', 'act.')
   let topic = strip(call.args?.topic ?? 'topic.other', 'topic.')
   if (topic === 'drawing') topic = 'other'
@@ -103,6 +103,19 @@ export function executeDialogSay(call, {sessionState, workingMemory, resolveWire
       })
       act = 'no-answer'
     }
+  }
+  // Opus Review 19 §3.3: Never emit `act.sympathy` on a neutral remark with zero distress/negative-affect evidence in `knowledgeBase`.
+  if (act === 'sympathy' && hasDistress === false) {
+    resolutions.push({
+      slot: 'act',
+      from: 'act.sympathy',
+      to: 'act.plain',
+      evidence: 'strong:neutral-clause-lacks-distress-evidence',
+      reason: 'no_distress_evidence'
+    })
+    act = 'plain'
+    tone = 'neutral'
+    if (move === 'comment') move = 'none'
   }
   const field =
     call.args?.field && call.args.field !== 'arg.none' ? strip(call.args.field, 'field.') : null
